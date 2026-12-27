@@ -1,4 +1,7 @@
 
+from PIL import Image
+import base64
+from pathlib import Path
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
@@ -219,7 +222,7 @@ with st.sidebar:
     menu = st.radio(
         "Choose your destination",
         [
-            "🏠 Home",
+            "Home",
             "📐 Vector Operations",
             "🪄 Geometric Transformations"
         ],
@@ -240,81 +243,206 @@ with st.sidebar:
 # HOMEPAGE
 # =====================================
 
-if menu == "🏠 Home":
+if menu == "Home":
+
 
     st.markdown("""
-    <div class="hero">
-        <p class="eyebrow">WELCOME TO YOUR MATH PLAYGROUND ✨</p>
-        <h1>Math is better when it's FUN! 💜</h1>
-        <p>
-        Explore vectors, discover matrices, and turn
-        complicated calculations into visual experiences.
-        </p>
-    </div>
+        <div style="padding: 15px 0 30px 0;">
+            <p style="color:#9875e8; font-weight:700; letter-spacing:3px;">
+                WELCOME TO MATHSPACE
+            </p>
+            <h1 style="font-size:42px; color:#30264a;">
+                Explore Mathematics 💜
+            </h1>
+            <p style="font-size:18px; color:#85818f;">
+                Smart Math, Fun Experience. Learn, calculate, and visualize linear algebra.
+            </p>
+        </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("## Explore your playground 🚀")
-    st.write("Choose a tool and start your mathematical adventure!")
-
+    # FEATURE CARDS
     col1, col2 = st.columns(2)
 
     with col1:
         st.markdown("""
-        <div class="feature-card pink-card">
-            <h1>📐</h1>
-            <h3>Vector Lab</h3>
-            <p>
-            Calculate, explore, and visualize
-            mathematical vector operations.
-            </p>
-            <b style="color:#A04478;">08 OPERATIONS</b>
-        </div>
+            <div style="
+                background:#f3edff;
+                padding:28px;
+                border-radius:22px;
+                min-height:280px;
+                border:1px solid #e5dafa;
+            ">
+                <h1>📐</h1>
+                <h2 style="color:#392b60;">
+                    Vector Operations and Visualization
+                </h2>
+                <p style="font-size:16px; color:#625b70;">
+                    Enter 2D or 3D vectors and explore eight operations
+                    with formulas, step-by-step calculations,
+                    and interactive visualization.
+                </p>
+                <br>
+                <b style="color:#8660d8;">
+                    8 Vector Operations
+                </b>
+            </div>
         """, unsafe_allow_html=True)
-
-        if st.button("Explore Vector Lab →", use_container_width=True):
-            st.session_state["destination"] = "📐 Vector Operations"
-            st.rerun()
 
     with col2:
         st.markdown("""
-        <div class="feature-card mint-card">
-            <h1>🪄</h1>
-            <h3>Matrix Magic</h3>
-            <p>
-            Transform images and discover the
-            power of geometric matrices.
-            </p>
-            <b style="color:#27866A;">05 TRANSFORMATIONS</b>
-        </div>
+            <div style="
+                background:#fceefa;
+                padding:28px;
+                border-radius:22px;
+                min-height:280px;
+                border:1px solid #f0dced;
+            ">
+                <h1>🪄</h1>
+                <h2 style="color:#392b60;">
+                    Geometric Transformations
+                </h2>
+                <p style="font-size:16px; color:#625b70;">
+                    Upload an image and apply rotation, scaling,
+                    reflection, shearing, or translation,
+                    with the corresponding transformation matrix.
+                </p>
+                <br>
+                <b style="color:#c16da9;">
+                    5 Geometric Transformations
+                </b>
+            </div>
         """, unsafe_allow_html=True)
 
-        if st.button("Explore Matrix Magic →", use_container_width=True):
-            st.session_state["destination"] = "🪄 Geometric Transformations"
-            st.rerun()
+    st.markdown("<br>", unsafe_allow_html=True)
 
-    st.markdown("")
+    # VECTOR OPERATIONS
+    st.markdown("""
+        <h2 style="color:#392b60;">Eight Vector Operations</h2>
+        <p style="color:#9991a5;">Explore the available vector calculations.</p>
+    """, unsafe_allow_html=True)
+
+    vector_operations = [
+        "Vector Addition",
+        "Vector Subtraction",
+        "Scalar Multiplication",
+        "Dot Product",
+        "Cross Product",
+        "Vector Magnitude",
+        "Angle Between Two Vectors",
+        "Vector Projection"
+    ]
 
     st.markdown("""
-    <div class="feature-card yellow-card">
-        <h3>🌟 Ready to play with math?</h3>
-        <p>
-        No boring calculations. Just explore, calculate,
-        experiment, and visualize!
-        </p>
-    </div>
+        <style>
+        .feature-chip {
+            display:inline-block;
+            background:#faf8ff;
+            border:1px solid #e5dcf5;
+            border-radius:30px;
+            padding:11px 19px;
+            margin:5px 5px 5px 0;
+            color:#493b68;
+            font-size:15px;
+        }
+        </style>
     """, unsafe_allow_html=True)
+
+    chips = "".join(
+        f'<span class="feature-chip">{operation}</span>'
+        for operation in vector_operations
+    )
+
+    st.markdown(chips, unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # GEOMETRIC TRANSFORMATIONS
+    st.markdown("""
+        <h2 style="color:#392b60;">Five Geometric Transformations</h2>
+        <p style="color:#9991a5;">Discover how matrices transform images.</p>
+    """, unsafe_allow_html=True)
+
+    transformations = [
+        "Rotation",
+        "Scaling",
+        "Reflection",
+        "Shearing",
+        "Translation"
+    ]
+
+    chips = "".join(
+        f'<span class="feature-chip">{item}</span>'
+        for item in transformations
+    )
+
+    st.markdown(chips, unsafe_allow_html=True)
+
+    # OUR TEAM
+    st.markdown("<br><br>", unsafe_allow_html=True)
+
+    st.markdown("""
+        <h2 style="color:#392b60;">Meet Our Team 💜</h2>
+        <p style="color:#9991a5;">The people behind MATHSPACE.</p>
+    """, unsafe_allow_html=True)
+
+    team = [
+        {
+            "name": "Simanjutak Geovani",
+            "major": "Industrial Engineering",
+            "batch": "2025",
+            "class": "4",
+            "student_id": "004202500141",
+            "photo": "assets/anggota1.jpeg"
+        },
+        {
+            "name": "Nadya Karmellya",
+            "major": "Industrial Engineering",
+            "batch": "2025",
+            "class": "4",
+            "student_id": "004202500049",
+            "photo": "assets/anggota2.jpeg"
+        },
+        {
+            "name": "Dahayu Setya Taraka",
+            "major": "Industrial Engineering",
+            "batch": "2025",
+            "class": "4",
+            "student_id": "004202500062",
+            "photo": "assets/anggota3.jpeg"
+        }
+    ]
+
+    cols = st.columns(3)
+
+    for i, member in enumerate(team):
+        with cols[i]:
+            st.image(member["photo"], use_container_width=True)
+
+            st.markdown(f"""
+                <div style="
+                    background:#f3eaff;
+                    padding:18px;
+                    border-radius:15px;
+                    text-align:center;
+                    margin-bottom:20px;
+                ">
+                    <h3 style="color:#392b60;">
+                        {member['name']}
+                    </h3>
+                    <p>{member['major']}</p>
+                    <p>Batch: {member['batch']}</p>
+                    <p>Class: {member['class']}</p>
+                    <p>Student ID: {member['student_id']}</p>
+                </div>
+            """, unsafe_allow_html=True)
 
 
 # =====================================
 # VECTOR OPERATIONS
 # =====================================
 
-
-# =====================================
-# VECTOR OPERATIONS - VERSION 2.0
-# =====================================
-
 elif menu == "📐 Vector Operations":
+
 
     st.markdown("""
     <div class="hero">
@@ -638,6 +766,7 @@ elif menu == "📐 Vector Operations":
             st.success(f"Final result: {result_text}")
 
 
+
 # =====================================
 # GEOMETRIC TRANSFORMATIONS - MATRIX MAGIC
 # =====================================
@@ -648,352 +777,222 @@ elif menu == "🪄 Geometric Transformations":
     <div class="hero">
         <p class="eyebrow">MATRIX MAGIC / GEOMETRIC PLAYGROUND</p>
         <h1>Transform your world! 🪄</h1>
-        <p>Discover how matrices change the position, size, and shape of geometric objects.</p>
+        <p>Upload your image and explore geometric transformations using matrices.</p>
     </div>
     """, unsafe_allow_html=True)
 
-    # SELECT TRANSFORMATION
+    # 01 UPLOAD IMAGE
     st.markdown(
-        '<p class="section-label">01 / SELECT TRANSFORMATION</p>',
+        '<p class="section-label">01 / UPLOAD YOUR IMAGE</p>',
         unsafe_allow_html=True
     )
 
-    transformations = [
-        "Translation",
-        "Rotation",
-        "Scaling",
-        "Reflection",
-        "Shearing"
-    ]
-
-    transformation = st.selectbox(
-        "Choose transformation",
-        transformations
+    uploaded_file = st.file_uploader(
+        "Choose an image (PNG, JPG, JPEG)",
+        type=["png", "jpg", "jpeg"]
     )
 
-    # SELECT OBJECT
-    st.markdown(
-        '<p class="section-label">02 / CHOOSE YOUR OBJECT</p>',
-        unsafe_allow_html=True
-    )
+    if uploaded_file is not None:
 
-    shape_name = st.selectbox(
-        "Select geometric shape",
-        ["Triangle", "Square", "Pentagon"]
-    )
+        original_image = Image.open(uploaded_file).convert("RGBA")
+        width, height = original_image.size
 
-    shapes = {
-        "Triangle": np.array([
-            [0, 0], [2, 0], [1, 2]
-        ], dtype=float),
-
-        "Square": np.array([
-            [0, 0], [2, 0], [2, 2], [0, 2]
-        ], dtype=float),
-
-        "Pentagon": np.array([
-            [1, 2], [2.5, 1], [2, -1],
-            [0, -1], [-0.5, 1]
-        ], dtype=float)
-    }
-
-    original = shapes[shape_name]
-
-    # TRANSFORMATION PARAMETERS
-    st.markdown(
-        '<p class="section-label">03 / ADJUST PARAMETERS</p>',
-        unsafe_allow_html=True
-    )
-
-    T = np.eye(3)
-
-    if transformation == "Translation":
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-            tx = st.slider("Move horizontally (Tx)", -5.0, 5.0, 2.0, 0.5)
-
-        with col2:
-            ty = st.slider("Move vertically (Ty)", -5.0, 5.0, 1.0, 0.5)
-
-        T = np.array([
-            [1, 0, tx],
-            [0, 1, ty],
-            [0, 0, 1]
-        ])
-
-        explanation = "Translation moves every point of an object by a specified distance without changing its shape or size."
-
-    elif transformation == "Rotation":
-
-        angle = st.slider(
-            "Rotation angle (degrees)",
-            -180, 180, 45, 5
+        # 02 SELECT TRANSFORMATION
+        st.markdown(
+            '<p class="section-label">02 / SELECT TRANSFORMATION</p>',
+            unsafe_allow_html=True
         )
 
-        rad = np.radians(angle)
+        transformations = [
+            "Translation",
+            "Rotation",
+            "Scaling",
+            "Reflection",
+            "Shearing"
+        ]
 
-        T = np.array([
-            [np.cos(rad), -np.sin(rad), 0],
-            [np.sin(rad), np.cos(rad), 0],
-            [0, 0, 1]
-        ])
-
-        explanation = "Rotation turns an object around the origin by a specified angle. Positive angles rotate counterclockwise."
-
-    elif transformation == "Scaling":
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-            sx = st.slider(
-                "Horizontal scale (Sx)", 0.2, 3.0, 1.5, 0.1
-            )
-
-        with col2:
-            sy = st.slider(
-                "Vertical scale (Sy)", 0.2, 3.0, 1.5, 0.1
-            )
-
-        T = np.array([
-            [sx, 0, 0],
-            [0, sy, 0],
-            [0, 0, 1]
-        ])
-
-        explanation = "Scaling changes the size of an object. Values above 1 enlarge it, while values between 0 and 1 shrink it."
-
-    elif transformation == "Reflection":
-
-        reflection_axis = st.selectbox(
-            "Choose reflection axis",
-            ["X-axis", "Y-axis", "Origin", "Line y = x"]
+        transformation = st.selectbox(
+            "Choose transformation",
+            transformations
         )
 
-        reflection_matrices = {
-            "X-axis": np.array([
-                [1, 0, 0],
-                [0, -1, 0],
-                [0, 0, 1]
-            ]),
+        # 03 ADJUST PARAMETERS
+        st.markdown(
+            '<p class="section-label">03 / ADJUST PARAMETERS</p>',
+            unsafe_allow_html=True
+        )
 
-            "Y-axis": np.array([
-                [-1, 0, 0],
-                [0, 1, 0],
-                [0, 0, 1]
-            ]),
+        # Initialize transformation matrix
+        A = np.eye(3)
 
-            "Origin": np.array([
-                [-1, 0, 0],
-                [0, -1, 0],
-                [0, 0, 1]
-            ]),
+        if transformation == "Translation":
 
-            "Line y = x": np.array([
-                [0, 1, 0],
-                [1, 0, 0],
+            col1, col2 = st.columns(2)
+
+            with col1:
+                tx = st.slider("Move horizontally (Tx)", -300, 300, 50)
+
+            with col2:
+                ty = st.slider("Move vertically (Ty)", -300, 300, 50)
+
+            A = np.array([
+                [1, 0, tx],
+                [0, 1, ty],
                 [0, 0, 1]
             ])
-        }
 
-        T = reflection_matrices[reflection_axis]
+        elif transformation == "Rotation":
 
-        explanation = "Reflection creates a mirror image of an object across a selected axis or line."
+            angle = st.slider("Rotation angle (degrees)", -180, 180, 45)
 
-    elif transformation == "Shearing":
+            theta = np.radians(angle)
+
+            A = np.array([
+                [np.cos(theta), -np.sin(theta), 0],
+                [np.sin(theta), np.cos(theta), 0],
+                [0, 0, 1]
+            ])
+
+        elif transformation == "Scaling":
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                sx = st.slider("Scale horizontally (Sx)", 0.1, 3.0, 1.5, 0.1)
+
+            with col2:
+                sy = st.slider("Scale vertically (Sy)", 0.1, 3.0, 1.5, 0.1)
+
+            A = np.array([
+                [sx, 0, 0],
+                [0, sy, 0],
+                [0, 0, 1]
+            ])
+
+        elif transformation == "Reflection":
+
+            axis = st.selectbox(
+                "Choose reflection axis",
+                ["X-axis", "Y-axis", "Both axes"]
+            )
+
+            if axis == "X-axis":
+                A = np.array([
+                    [1, 0, 0],
+                    [0, -1, 0],
+                    [0, 0, 1]
+                ])
+
+            elif axis == "Y-axis":
+                A = np.array([
+                    [-1, 0, 0],
+                    [0, 1, 0],
+                    [0, 0, 1]
+                ])
+
+            else:
+                A = np.array([
+                    [-1, 0, 0],
+                    [0, -1, 0],
+                    [0, 0, 1]
+                ])
+
+        elif transformation == "Shearing":
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                shx = st.slider("Horizontal shear (Shx)", -2.0, 2.0, 0.5, 0.1)
+
+            with col2:
+                shy = st.slider("Vertical shear (Shy)", -2.0, 2.0, 0.0, 0.1)
+
+            A = np.array([
+                [1, shx, 0],
+                [shy, 1, 0],
+                [0, 0, 1]
+            ])
+
+        # 04 TRANSFORMATION MATRIX
+        st.markdown(
+            '<p class="section-label">04 / TRANSFORMATION RESULTS</p>',
+            unsafe_allow_html=True
+        )
+
+        # Apply transformation around image center
+        cx = width / 2
+        cy = height / 2
+
+        T1 = np.array([
+            [1, 0, -cx],
+            [0, 1, -cy],
+            [0, 0, 1]
+        ])
+
+        T2 = np.array([
+            [1, 0, cx],
+            [0, 1, cy],
+            [0, 0, 1]
+        ])
+
+        M = T2 @ A @ T1
+
+        st.markdown("### 💜 Transformation Matrix")
+
+        st.dataframe(
+            M,
+            hide_index=True,
+            use_container_width=True
+        )
+
+        # Apply matrix to image using inverse mapping
+        inverse_matrix = np.linalg.inv(M)
+
+        affine_parameters = (
+            inverse_matrix[0, 0],
+            inverse_matrix[0, 1],
+            inverse_matrix[0, 2],
+            inverse_matrix[1, 0],
+            inverse_matrix[1, 1],
+            inverse_matrix[1, 2]
+        )
+
+        transformed_image = original_image.transform(
+            (width, height),
+            Image.Transform.AFFINE,
+            affine_parameters,
+            resample=Image.Resampling.BICUBIC,
+            fillcolor=(255, 255, 255, 0)
+        )
+
+        # 05 VISUALIZATION
+        st.markdown(
+            '<p class="section-label">05 / VISUALIZATION</p>',
+            unsafe_allow_html=True
+        )
 
         col1, col2 = st.columns(2)
 
         with col1:
-            shx = st.slider(
-                "Horizontal shear (Shx)", -2.0, 2.0, 0.5, 0.1
-            )
+            st.markdown("### Original Image")
+            st.image(original_image, width="stretch")
 
         with col2:
-            shy = st.slider(
-                "Vertical shear (Shy)", -2.0, 2.0, 0.0, 0.1
-            )
+            st.markdown("### Transformed Image")
+            st.image(transformed_image, width="stretch")
 
-        T = np.array([
-            [1, shx, 0],
-            [shy, 1, 0],
-            [0, 0, 1]
-        ])
+        # Download result
+        import io
 
-        explanation = "Shearing slants an object by shifting its coordinates proportionally along the horizontal or vertical direction."
+        buffer = io.BytesIO()
+        transformed_image.save(buffer, format="PNG")
 
-    # APPLY MATRIX
-    original_h = np.column_stack([
-        original,
-        np.ones(len(original))
-    ])
-
-    transformed_h = (T @ original_h.T).T
-    transformed = transformed_h[:, :2]
-
-    # RESULTS
-    st.markdown(
-        '<p class="section-label">04 / TRANSFORMATION RESULTS</p>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        "### 💜 Transformation Matrix"
-    )
-
-    st.dataframe(
-        np.round(T, 3),
-        hide_index=True,
-        use_container_width=True
-    )
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.markdown("**Original Coordinates**")
-        st.dataframe(
-            np.round(original, 2),
-            hide_index=True,
-            use_container_width=True
+        st.download_button(
+            label="⬇️ Download Transformed Image",
+            data=buffer.getvalue(),
+            file_name="mathspace_transformed.png",
+            mime="image/png"
         )
 
-    with col2:
-        st.markdown("**Transformed Coordinates**")
-        st.dataframe(
-            np.round(transformed, 2),
-            hide_index=True,
-            use_container_width=True
-        )
-
-    # VISUALIZATION
-    st.markdown(
-        '<p class="section-label">05 / VISUALIZATION</p>',
-        unsafe_allow_html=True
-    )
-
-    fig = go.Figure()
-
-    # Original object
-    original_closed = np.vstack([original, original[0]])
-
-    fig.add_trace(go.Scatter(
-        x=original_closed[:, 0],
-        y=original_closed[:, 1],
-        mode="lines+markers",
-        name="Original Object",
-        fill="toself",
-        fillcolor="rgba(139,92,246,0.12)",
-        line=dict(color="#8B5CF6", width=4),
-        marker=dict(size=9)
-    ))
-
-    # Transformed object
-    transformed_closed = np.vstack([
-        transformed, transformed[0]
-    ])
-
-    fig.add_trace(go.Scatter(
-        x=transformed_closed[:, 0],
-        y=transformed_closed[:, 1],
-        mode="lines+markers",
-        name="Transformed Object",
-        fill="toself",
-        fillcolor="rgba(255,139,167,0.20)",
-        line=dict(color="#FF8BA7", width=4),
-        marker=dict(size=9)
-    ))
-
-    all_points = np.vstack([original, transformed])
-
-    minimum = min(-2, np.min(all_points) - 2)
-    maximum = max(4, np.max(all_points) + 2)
-
-    fig.update_layout(
-        title=f"{transformation} Visualization",
-        template="plotly_white",
-        paper_bgcolor="white",
-        plot_bgcolor="#FAF8FF",
-        font=dict(family="Nunito", color="#302344"),
-        xaxis=dict(
-            title="X Axis",
-            range=[minimum, maximum],
-            zeroline=True,
-            gridcolor="#EDE5FF"
-        ),
-        yaxis=dict(
-            title="Y Axis",
-            range=[minimum, maximum],
-            zeroline=True,
-            gridcolor="#EDE5FF",
-            scaleanchor="x",
-            scaleratio=1
-        ),
-        height=550,
-        legend=dict(orientation="h", y=-0.2)
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
-
-    # LEARNING SECTION
-    st.markdown(
-        '<p class="section-label">06 / LEARN THE MATHEMATICS</p>',
-        unsafe_allow_html=True
-    )
-
-    with st.expander("📚 Understand the transformation"):
-
-        formulas = {
-            "Translation": r"""
-            T=\begin{bmatrix}
-            1&0&T_x\\
-            0&1&T_y\\
-            0&0&1
-            \end{bmatrix}
-            """,
-
-            "Rotation": r"""
-            R=\begin{bmatrix}
-            \cos\theta&-\sin\theta&0\\
-            \sin\theta&\cos\theta&0\\
-            0&0&1
-            \end{bmatrix}
-            """,
-
-            "Scaling": r"""
-            S=\begin{bmatrix}
-            S_x&0&0\\
-            0&S_y&0\\
-            0&0&1
-            \end{bmatrix}
-            """,
-
-            "Reflection": r"""
-            R_x=\begin{bmatrix}
-            1&0&0\\
-            0&-1&0\\
-            0&0&1
-            \end{bmatrix}
-            """,
-
-            "Shearing": r"""
-            H=\begin{bmatrix}
-            1&Sh_x&0\\
-            Sh_y&1&0\\
-            0&0&1
-            \end{bmatrix}
-            """
-        }
-
-        st.markdown("### Mathematical Formula")
-        st.latex(formulas[transformation])
-
-        st.markdown("### Explanation")
-        st.write(explanation)
-
-        st.markdown("### Matrix Operation")
-        st.latex(r"P'=T\cdot P")
-
-        st.success(
-            f"{transformation} has been applied successfully!"
-        )
+    else:
+        st.info("Please upload an image to start exploring geometric transformations!")
